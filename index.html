@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bug Report Builder — Sohaib bin Naseer</title>
+<meta name="description" content="Turn rough QA notes into a clean, developer-ready bug report in Markdown.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <p class="eyebrow">Manual QA &middot; SQA Toolkit</p>
+  <h1>Bug Report<br>Builder</h1>
+  <p class="lede">Rough testing notes in, a developer-ready bug report out.
+  Fill the form, check the live preview, then copy or download the Markdown.</p>
+</header>
+
+<main class="layout">
+  <form id="bug-form" novalidate>
+    <fieldset>
+      <legend>Summary</legend>
+      <label>Title *
+        <input name="title" required maxlength="120"
+          placeholder="e.g. Login accepts an invalid email format">
+      </label>
+      <div class="row">
+        <label>Severity *
+          <select name="severity" required>
+            <option value="">Select…</option>
+            <option>Critical</option><option>Major</option>
+            <option>Minor</option><option>Trivial</option>
+          </select>
+        </label>
+        <label>Priority *
+          <select name="priority" required>
+            <option value="">Select…</option>
+            <option>High</option><option>Medium</option><option>Low</option>
+          </select>
+        </label>
+      </div>
+      <div class="row">
+        <label>Module / Area
+          <input name="module" placeholder="e.g. Authentication">
+        </label>
+        <label>Build / Version
+          <input name="build" placeholder="e.g. v1.4.2 (staging)">
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Environment</legend>
+      <div class="row">
+        <label>Device
+          <input name="device" placeholder="e.g. Pixel 8, Android 15">
+        </label>
+        <label>Browser
+          <input name="browser" placeholder="e.g. Chrome 131">
+        </label>
+      </div>
+      <label>Preconditions
+        <textarea name="preconditions" rows="2"
+          placeholder="e.g. User is logged out and on the login page"></textarea>
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Reproduction</legend>
+      <label>Steps to reproduce * <span class="hint">one step per line</span>
+        <textarea name="steps" rows="5" required
+          placeholder="Open the login page&#10;Enter not-an-email in the email field&#10;Enter any password and tap Login"></textarea>
+      </label>
+      <label>Expected result *
+        <textarea name="expected" rows="2" required
+          placeholder="A validation error: “Enter a valid email address”"></textarea>
+      </label>
+      <label>Actual result *
+        <textarea name="actual" rows="2" required
+          placeholder="The form submits and shows a generic server error"></textarea>
+      </label>
+      <label>Additional notes
+        <textarea name="notes" rows="2"
+          placeholder="Frequency, screenshots, workaround, related test case ID…"></textarea>
+      </label>
+    </fieldset>
+
+    <p id="form-error" class="error" role="alert" hidden></p>
+    <div class="actions">
+      <button type="button" id="btn-sample" class="btn ghost">Load sample</button>
+      <button type="button" id="btn-clear" class="btn ghost">Clear</button>
+    </div>
+    <p class="hint">Your draft auto-saves in this browser (localStorage).</p>
+  </form>
+
+  <section class="preview" aria-label="Markdown preview">
+    <div class="preview-head">
+      <h2>Preview</h2>
+      <div class="actions">
+        <button type="button" id="btn-copy" class="btn">Copy Markdown</button>
+        <button type="button" id="btn-download" class="btn solid">Download .md</button>
+      </div>
+    </div>
+    <pre id="preview-output" tabindex="0"></pre>
+    <p id="status" class="hint" role="status"></p>
+  </section>
+</main>
+
+<footer>
+  <p>Built by <a href="https://github.com/sohaib3294">Sohaib bin Naseer</a> —
+  Frontend Developer &amp; Manual QA Tester, Lahore.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
